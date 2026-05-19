@@ -1,0 +1,56 @@
+<div class="min-h-screen pt-24 px-4 pb-12 animate-fade-in">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-12 text-center">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-medium mb-4">
+        ✦ Plataforma de Agentes IA
+      </span>
+      <h1 class="text-4xl font-bold text-slate-900 tracking-tight mb-3">
+        Bienvenido a Manzanal Hub
+      </h1>
+      <p class="text-slate-500 text-lg max-w-xl mx-auto">
+        Selecciona un agente de inteligencia artificial para comenzar a trabajar.
+      </p>
+    </div>
+
+    <!-- Grid de agentes -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      @for (agent of agents; track agent.id) {
+        <div
+          class="group relative bg-white rounded-2xl border border-slate-100 p-6 shadow-sm
+                 transition-all duration-300 hover:shadow-md hover:-translate-y-1"
+          [class.opacity-60]="!agent.available"
+          [class.cursor-pointer]="agent.available">
+
+          <!-- Badge -->
+          <span class="absolute top-4 right-4 text-xs px-2 py-0.5 rounded-full font-medium"
+                [class]="agent.available
+                  ? 'bg-emerald-50 text-emerald-600'
+                  : 'bg-slate-100 text-slate-400'">
+            {{ agent.badge }}
+          </span>
+
+          <!-- Icono -->
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4">
+            {{ agent.icon }}
+          </div>
+
+          <!-- Contenido -->
+          <h3 class="font-semibold text-slate-900 mb-1">{{ agent.name }}</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">{{ agent.description }}</p>
+
+          <!-- CTA -->
+          @if (agent.available) {
+            <a [routerLink]="['/agents', agent.id]"
+               class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-indigo-600
+                      group-hover:gap-2 transition-all">
+              Usar agente →
+            </a>
+          }
+        </div>
+      }
+    </div>
+
+  </div>
+</div>

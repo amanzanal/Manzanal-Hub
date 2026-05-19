@@ -1,0 +1,31 @@
+<p>navbar works!</p>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+        <span class="text-white text-xs font-bold">M</span>
+      </div>
+      <span class="font-semibold text-slate-900 text-sm tracking-tight">Manzanal Hub</span>
+    </div>
+
+    <!-- Nav Links -->
+    <div class="hidden md:flex items-center gap-1">
+      <a routerLink="/home"   routerLinkActive="bg-slate-100"
+         class="px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors">
+        Agentes
+      </a>
+      <a routerLink="/docs"
+         class="px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors">
+        Documentación
+      </a>
+    </div>
+
+    <!-- CTA -->
+    <button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors">
+      Empezar gratis
+    </button>
+
+  </div>
+</nav>
